@@ -6,7 +6,7 @@
 
 **A high-performance PowerShell module for file icons, git status, and rich directory listings.**
 
-Built in C# targeting .NET 9 and .NET 10. Inspired by [Terminal-Icons](https://github.com/devblackops/Terminal-Icons) and [eza](https://github.com/eza-community/eza).
+Built in C# targeting .NET 9, .NET 10, and .NET 11. Inspired by [Terminal-Icons](https://github.com/devblackops/Terminal-Icons) and [eza](https://github.com/eza-community/eza).
 
 <p align="center">
   <a href="https://semperfu.github.io/GlyphShell/">
@@ -98,7 +98,7 @@ GlyphShell combines both: Terminal-Icons' seamless `Get-ChildItem` integration w
 
 | Feature | Terminal-Icons | eza | **GlyphShell** |
 | --- | --- | --- | --- |
-| Language | PowerShell | Rust | **C# (.NET 9/.NET 10)** |
+| Language | PowerShell | Rust | **C# (.NET 9/.NET 10/.NET 11)** |
 | Icon mappings | ~300 | ~330 | **900+** |
 | Import time | ~3 seconds | N/A (binary) | **< 100 ms** |
 | Hooks into Get-ChildItem | ✅ | ❌ | **✅** |
