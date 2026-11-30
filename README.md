@@ -2,11 +2,11 @@
 
 [![Build](https://github.com/SemperFu/GlyphShell/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/SemperFu/GlyphShell/actions/workflows/build-and-test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![PowerShell 7.5+](https://img.shields.io/badge/PowerShell-7.5%2B-blue.svg)](https://github.com/PowerShell/PowerShell)
+[![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-blue.svg)](https://github.com/PowerShell/PowerShell)
 
 **A high-performance PowerShell module for file icons, git status, and rich directory listings.**
 
-Built in C# targeting .NET 9, .NET 10, and .NET 11. Inspired by [Terminal-Icons](https://github.com/devblackops/Terminal-Icons) and [eza](https://github.com/eza-community/eza).
+Built in C# targeting .NET 10 and .NET 11. Inspired by [Terminal-Icons](https://github.com/devblackops/Terminal-Icons) and [eza](https://github.com/eza-community/eza).
 
 <p align="center">
   <a href="https://semperfu.github.io/GlyphShell/">
@@ -28,11 +28,11 @@ Import-Module GlyphShell
 Add-Content $PROFILE "`nImport-Module GlyphShell"
 ```
 
-**Requirements:** PowerShell 7.5+ and a [Nerd Font](https://www.nerdfonts.com/) (e.g., Cascadia Code NF).
+**Requirements:** PowerShell 7.6+ and a [Nerd Font](https://www.nerdfonts.com/) (e.g., Cascadia Code NF).
 
 > **Like how the terminal looks?** Check out [TerminalBootstrap](https://github.com/SemperFu/TerminalBootstrap) for a quick-start PowerShell profile that sets up Nerd Fonts, Oh My Posh, GlyphShell, and more.
 
-> **Note:** GlyphShell requires .NET 9+ APIs (`FrozenDictionary`, `IModuleAssemblyInitializer`, etc.) that don't exist in .NET Framework 4.x, so PowerShell 5.1 is not supported.
+> **Note:** GlyphShell requires .NET 9+ APIs (`FrozenDictionary`, `IModuleAssemblyInitializer`, etc.) that don't exist in .NET Framework 4.x, so PowerShell 5.1 is not supported. PowerShell 7.5 runs on .NET 9, which reached end of support on 2026-11-10, so 7.6 is the floor.
 
 ## Quick Start
 
@@ -98,7 +98,7 @@ GlyphShell combines both: Terminal-Icons' seamless `Get-ChildItem` integration w
 
 | Feature | Terminal-Icons | eza | **GlyphShell** |
 | --- | --- | --- | --- |
-| Language | PowerShell | Rust | **C# (.NET 9/.NET 10/.NET 11)** |
+| Language | PowerShell | Rust | **C# (.NET 10/.NET 11)** |
 | Icon mappings | ~300 | ~330 | **900+** |
 | Import time | ~3 seconds | N/A (binary) | **< 100 ms** |
 | Hooks into Get-ChildItem | ✅ | ❌ | **✅** |

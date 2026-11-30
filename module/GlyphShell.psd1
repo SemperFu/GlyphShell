@@ -1,12 +1,12 @@
 @{
-    RootModule        = '../src/GlyphShell/bin/Release/net9.0/GlyphShell.dll'
+    RootModule        = '../src/GlyphShell/bin/Release/net10.0/GlyphShell.dll'
     ModuleVersion     = '0.1.0'
     GUID              = 'ee06b1dc-1a8b-4c3f-82d3-fe74c4b7b962'
     Author            = 'SemperFu'
     CompanyName       = 'SemperFu'
     Copyright         = '(c) 2026 SemperFu. All rights reserved.'
     Description       = 'Hooks into Get-ChildItem to add Nerd Font icons, colors, and extra columns to your directory listings. Built in C#, no configuration required. Inspired by Terminal-Icons and eza.'
-    PowerShellVersion = '7.5'
+    PowerShellVersion = '7.6'
     FunctionsToExport = @()
     CmdletsToExport   = @(
         'Format-GlyphShell',

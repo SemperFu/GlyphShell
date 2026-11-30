@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net9.0;net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -9,16 +9,9 @@
     <NoWarn>0219;1591;1573</NoWarn>
   </PropertyGroup>
 
-  <!-- One target per PowerShell line: 7.5 = net9.0, 7.6 = net10.0, 7.7 = net11.0.
-       System.Management.Automation is pinned per target because each release only
-       ships a build for its own runtime. -->
-  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
-    <PackageReference Include="System.Management.Automation" Version="7.5.4" />
-    <!-- Lifts the 7.5.4 transitive Pkcs 9.0.10 out of the vulnerable range
-         (CVE-2026-70162 / CVE-2026-84008, patched in 9.0.21). -->
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.23" />
-  </ItemGroup>
-
+  <!-- One target per PowerShell line: 7.6 = net10.0, 7.7 = net11.0 (7.5/net9.0 is out of
+       support since 2026-11-10). System.Management.Automation is pinned per target because
+       each release only ships a build for its own runtime. -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
     <PackageReference Include="System.Management.Automation" Version="7.6.10" />
   </ItemGroup>

@@ -14,7 +14,7 @@ Set-GlyphShellOption -Diagnostics:$false
 
 Common causes:
 - **Missing DLLs** — `YamlDotNet.dll` or `LibGit2Sharp.dll` not alongside `GlyphShell.dll`. Rebuild with `dotnet build -c Release`.
-- **Old DLL loaded** — The net9.0 DLL is locked by the current terminal. Close all PowerShell windows and reopen before rebuilding.
+- **Old DLL loaded** — The net10.0 DLL is locked by the current terminal. Close all PowerShell windows and reopen before rebuilding.
 
 ### Names blank (no text at all)
 
