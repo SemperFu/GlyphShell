@@ -15,8 +15,8 @@ Get-ChildItem  # Should show icons!
 
 ### Important Build Notes
 
-- **Target frameworks:** `net9.0;net10.0` — PS 7.5 runs on .NET 9, PS 7.6 runs on .NET 10
-- **DLL locking:** The net9.0 DLL is locked when the module is imported. You cannot rebuild while any PowerShell terminal has GlyphShell loaded. Close all terminals first.
+- **Target frameworks:** `net10.0;net11.0` — PS 7.6 runs on .NET 10, PS 7.7 on .NET 11. `System.Management.Automation` is pinned per target (7.6.10 / 7.7.0) because each PowerShell release ships only one runtime build. `.NET 9`/PS 7.5 dropped out of support on 2026-11-10
+- **DLL locking:** The net10.0 DLL is locked when the module is imported. You cannot rebuild while any PowerShell terminal has GlyphShell loaded. Close all terminals first.
 - **Dependencies:** `CopyLocalLockFileAssemblies=true` in the csproj ensures YamlDotNet and LibGit2Sharp copy to the output directory
 
 ### Running Tests

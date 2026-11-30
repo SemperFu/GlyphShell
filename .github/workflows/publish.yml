@@ -11,17 +11,19 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Install PowerShell 7.5
+    - name: Install PowerShell (latest stable)
       run: winget install --id Microsoft.PowerShell --silent --accept-source-agreements --accept-package-agreements
       shell: cmd
 
-    - name: Setup .NET 9
+    - name: Setup .NET 10
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '9.0.x'
+        dotnet-version: '10.0.x'
 
+    # Only the net10.0 build ships (see RootModule in GlyphShell.psd1), so skip the
+    # net11.0 target that this .NET 10 SDK cannot build.
     - name: Build (Release)
-      run: dotnet build src/GlyphShell/GlyphShell.csproj -c Release
+      run: dotnet build src/GlyphShell/GlyphShell.csproj -c Release -f net10.0
 
     - name: Stage module for publishing
       shell: pwsh
@@ -33,14 +35,14 @@ jobs:
         Copy-Item module\* $staging -Recurse -Exclude "*.psd1"
 
         # Copy built DLL and all dependencies
-        Copy-Item src\GlyphShell\bin\Release\net9.0\*.dll $staging
+        Copy-Item src\GlyphShell\bin\Release\net10.0\*.dll $staging
 
         # Placeholder for dynamically generated format file (generated at runtime by FormatFileGenerator)
         '<?xml version="1.0" encoding="utf-8"?><Configuration><ViewDefinitions></ViewDefinitions></Configuration>' | Set-Content "$staging\GlyphShell.format.ps1xml"
 
         # Copy and patch the manifest — RootModule must be just the DLL name
         $psd1 = Get-Content module\GlyphShell.psd1 -Raw
-        $psd1 = $psd1 -replace [regex]::Escape('../src/GlyphShell/bin/Release/net9.0/GlyphShell.dll'), 'GlyphShell.dll'
+        $psd1 = $psd1 -replace [regex]::Escape('../src/GlyphShell/bin/Release/net10.0/GlyphShell.dll'), 'GlyphShell.dll'
         $psd1 | Set-Content "$staging\GlyphShell.psd1" -NoNewline
 
         # Stamp the version from the release tag (strips leading 'v')

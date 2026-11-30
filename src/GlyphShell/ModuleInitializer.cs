@@ -30,7 +30,7 @@ public class ModuleInitializer : IModuleAssemblyInitializer
         var bundledThemesDir = Path.Combine(assemblyDir, "themes");
         if (!Directory.Exists(bundledThemesDir))
         {
-            // Dev layout: DLL is at src/GlyphShell/bin/Release/net9.0/, themes at module/themes/
+            // Dev layout: DLL is at src/GlyphShell/bin/Release/net10.0/, themes at module/themes/
             var candidate = Path.GetFullPath(Path.Combine(assemblyDir, "..", "..", "..", "..", "..", "module", "themes"));
             if (Directory.Exists(candidate))
                 bundledThemesDir = candidate;
